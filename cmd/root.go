@@ -129,9 +129,13 @@ func (c inspectContext) verifyCert(
 
 func (c inspectContext) verifyConn(connState tls.ConnectionState) error {
 	fmt.Println("Connection details:")
-	fmt.Printf("  Version        : %s\n", tls.VersionName(connState.Version))
-	fmt.Printf("  Cipher Suite   : %s\n", tls.CipherSuiteName(connState.CipherSuite))
-	fmt.Printf("  Server Name    : %s\n", connState.ServerName)
+	fmt.Printf("  Server Name     : %s\n", connState.ServerName)
+	fmt.Printf("  Version         : %s\n", tls.VersionName(connState.Version))
+	fmt.Printf("  Cipher Suite    : %s\n", tls.CipherSuiteName(connState.CipherSuite))
+	if connState.CurveID != 0 {
+		fmt.Printf("  Key Exchange Alg: %s\n", connState.CurveID.String())
+	}
+	fmt.Printf("  Negotiated Proto: %s\n", connState.NegotiatedProtocol)
 
 	return nil
 }
